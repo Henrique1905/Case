@@ -1,0 +1,17 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_excel("case_dados.xlsx")
+
+print(df.head())
+
+plt.figure(figsize=(8,5))
+plt.bar(df["Canal"], df["Alcance (%)"], alpha=0.6, label="Alcance (%)")
+plt.bar(df["Canal"], df["Conversão (%)"], alpha=0.6, label="Conversão (%)")
+plt.title("Comparação de Alcance e Conversão por Canal")
+plt.ylabel("%")
+plt.legend()
+plt.xticks(rotation=20)
+plt.tight_layout()
+plt.savefig("grafico_alcance_conversao.png")
+plt.show()
