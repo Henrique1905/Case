@@ -1,0 +1,15 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_excel("case_dados.xlsx")
+
+# Gráfico de CPM
+plt.figure(figsize=(8,5))
+plt.bar(df["Canal"], df["Custo por Mil (CPM )"], color="orange")
+plt.title("Custo por Mil Impressões (CPM) por Canal")
+plt.ylabel("R$")
+plt.xticks(rotation=20)
+plt.tight_layout()
+plt.savefig("grafico_cpm.png", dpi=300)
+
+plt.show()
